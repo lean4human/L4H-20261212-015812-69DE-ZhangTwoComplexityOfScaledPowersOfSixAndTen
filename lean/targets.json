@@ -24,6 +24,30 @@
           "value": "本猜想询问这两族正偶数的最小表达式大小是否随幂指数精确线性增长，并要求等式对乘以二的任意非负整数次幂均成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero scaling gives the unscaled families. The family exponent starts at one. The expression grammar starts with a single two of leaf count one.",
+        "correspondence": {
+          "conclusion": "The first candidate count is the scaling exponent plus three times the exponent on six. The second uses four times the exponent on ten. Both counts must be attained and lower bounds for all counts of the respective values.",
+          "correspondence": "Any admissible expression groups as a finite binary tree. Its two subtrees occur together at a finite depth because the recursion retains earlier pairs. Each generated pair in turn comes from a tree with the recorded value and number of leaves.",
+          "definitions": "The depth recursion starts with a single two. It records all pairs of evaluation and leaf count formed by binary addition and multiplication, adding the leaf counts in either case.",
+          "hypotheses": "Both exponents are integers. The natural type includes exactly the nonnegative scaling exponents, and the explicit lower bound restricts the exponent on six or ten to positive values.",
+          "reviewer": "site-review--NWGAj9bP6qAJ52yQ16qlanGCtPxDElJDf3400x2q6s",
+          "scope": "The target covers the full conjunction of Conjecture Two at base two. Zhang states the finite exact ranges and bounds separately in Theorem Two and poses further questions in Section Four.",
+          "source_statement": "Pengcheng Zhang poses both equalities in Section One on page two of the fixed arXiv version. The definition on the same page is specialized to base two."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses natural recursion and sets for the locally defined grammar. The standard IsLeast predicate expresses both attainment and minimality.",
+        "domains": "Both families consist of positive even integers. The base leaf has positive even value and both permitted operations preserve positive evenness.",
+        "evidence": {
+          "audit_sha256": "8945ab55b9966251401a0c0aab8f4299772430769f148b24bce87e709e5c0aa7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe65681863c4b32d3b08e9d1877d413094aafd9c63f8305dacffd29f88cf6b4c"
+        },
+        "nonvacuity": "Zero scaling and family exponent one give six and ten. Three twos added together express six. Three twos multiplied together plus a fourth two express ten. Products of these expressions and optional scaling factors witness the two displayed counts.",
+        "preparer": "site-publication-e434149b16ab2077930fdab1d7e69593d7ad9608",
+        "reviewer": "site-review--NWGAj9bP6qAJ52yQ16qlanGCtPxDElJDf3400x2q6s",
+        "source_sha256": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c",
+        "target_digest": "8a4a87b0ebe9d56c0f8476dad956d83adb53b72808ed79d350ba4567ec3cf7a5"
+      },
       "source": {
         "authors": [
           "Pengcheng Zhang"
@@ -34,7 +58,7 @@
         "revision": "e434149b16ab2077930fdab1d7e69593d7ad9608",
         "sha256": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a4a87b0ebe9d56c0f8476dad956d83adb53b72808ed79d350ba4567ec3cf7a5"
     }
   }
