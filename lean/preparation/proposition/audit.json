@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Depth zero represents a single two. Retention of earlier pairs allows two operands with different depths to be combined.",
+      "clause": "two-complexity-definition",
+      "conclusion": "Exactly the valid leaf counts for a given value are collected. Their least member is the source definition of complexity.",
+      "definitions": "The base pair records value two and one leaf. Addition and multiplication combine evaluated values and add the leaf counts in both cases.",
+      "dependencies": "This uses natural recursion, the two pair coordinates and set membership. Binary grouping implements parentheses in the source.",
+      "hypotheses": "The source is specialized to positive even inputs. The grammar preserves that domain and both power families belong to it.",
+      "nonvacuity": "Every positive even integer can be expressed as a finite sum of twos, so the sets in the original domain are inhabited.",
+      "quantifiers": "The recursion ranges over all natural depths and all pairs of operands from the preceding set. Every finite expression occurs at some depth.",
+      "scope_and_credit": "This clause formalizes Zhang’s definition on the same page as Conjecture Two, specialized to base two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair with scaling exponent zero and family exponent one is included. A zero family exponent lies outside the stated range.",
+      "clause": "exponent-domain",
+      "conclusion": "Both exact minima are required for every pair in these ranges, including a zero scaling exponent.",
+      "definitions": "The first exponent scales by a power of two. The second forms the powers of six and ten.",
+      "dependencies": "The domain uses natural-number order. Nonnegativity of the scaling exponent follows directly from its type.",
+      "hypotheses": "The type of the scaling exponent encodes its lower bound of zero. The explicit order predicate enforces the lower bound of one for the family exponent.",
+      "nonvacuity": "The least allowed exponents give six and ten, both positive even integers admitting finite expressions.",
+      "quantifiers": "The statement universally quantifies both exponents before the implication. The same pair governs both conclusions.",
+      "scope_and_credit": "Both lower bounds reproduce the quantifier range Zhang gives in Conjecture Two on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero scaling includes the unscaled powers of six. Family exponent one gives the candidate three plus the scaling exponent.",
+      "clause": "scaled-six-minimum",
+      "conclusion": "The candidate equals the scaling exponent plus three times the exponent on six. IsLeast requires this count to be attained and at most every attainable count.",
+      "definitions": "The input multiplies the scaling power of two by a power of six. The relevant count is the number of literal twos in an expression for this input.",
+      "dependencies": "The first IsLeast uses the shared leafCounts relation and natural power and multiplication. Proposition Five gives the finite exact range and further bounds.",
+      "hypotheses": "A positive exponent on six gives a positive even value, and the positive scaling factor preserves both properties.",
+      "nonvacuity": "Adding three twos gives six, whose copies can be multiplied together with any required scaling factors to attain the candidate count.",
+      "quantifiers": "The minimum for the scaled power of six is required for every nonnegative scaling exponent and every positive exponent on six.",
+      "scope_and_credit": "This is the first equality of Zhang’s Conjecture Two and is recovered by specializing Question Two, part two, to base two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero scaling includes the unscaled powers of ten. Family exponent one gives the candidate four plus the scaling exponent.",
+      "clause": "scaled-ten-minimum",
+      "conclusion": "The candidate equals the scaling exponent plus four times the exponent on ten. IsLeast requires this count to be attained and at most every attainable count.",
+      "definitions": "The input multiplies the scaling power of two by a power of ten. The relevant count is the number of literal twos in an expression for this input.",
+      "dependencies": "The second IsLeast uses the shared leafCounts relation and natural power and multiplication. Proposition Six gives the finite exact range and the bound at exponent five.",
+      "hypotheses": "A positive exponent on ten gives a positive even value, and the positive scaling factor preserves both properties.",
+      "nonvacuity": "The product of three twos plus a fourth two gives ten. Copies of that expression and any scaling factors witness the candidate count.",
+      "quantifiers": "The minimum for the scaled power of ten is required for every nonnegative scaling exponent and every positive exponent on ten.",
+      "scope_and_credit": "This is Zhang’s second equality in Conjecture Two. The printed question includes all positive exponents on ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The joint assertion applies when scaling is zero and when the family exponent is one, simultaneously for both families.",
+      "clause": "joint-assertion",
+      "conclusion": "A proof establishes both attained minima for every admissible pair. A failure of either claimed minimum for an admissible pair refutes the conjunction.",
+      "definitions": "The two conjuncts use the same grammar and each measures the least number of literal twos for its own evaluated input.",
+      "dependencies": "Lean conjunction joins both IsLeast predicates under the shared hypothesis. Both use the locally defined relation of values and leaf counts.",
+      "hypotheses": "Both conjuncts have the same positive lower bound for the family exponent and allow every nonnegative scaling exponent.",
+      "nonvacuity": "All admissible exponent pairs give positive even inputs with valid finite expressions. The minimum in each conjunct must be established over all such expressions.",
+      "quantifiers": "One pair of universal quantifiers governs both equalities. Each admissible exponent pair must satisfy the conjunction.",
+      "scope_and_credit": "Zhang states both equations under the single heading Conjecture Two. The later questions are separately posed in Section Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe65681863c4b32d3b08e9d1877d413094aafd9c63f8305dacffd29f88cf6b4c",
+  "repository": "lean4human/L4H-20261212-015812-69DE-ZhangTwoComplexityOfScaledPowersOfSixAndTen",
+  "reviewer_operation": "site-review--NWGAj9bP6qAJ52yQ16qlanGCtPxDElJDf3400x2q6s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper defines base-two complexity by finite expressions with addition and multiplication and asks for two exact values over one shared exponent domain. The five clauses cover the expression definition, both bounds on the exponents, each prescribed minimum and the conjunction. The recursion captures all finite expression trees and generates only valid pairs of values and leaf counts. IsLeast enforces attainment and a lower bound on all counts. Theorem Two and the questions in Section Four are stated separately in the paper.",
+  "source_digest": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c",
+  "target_id": "proposition"
+}
