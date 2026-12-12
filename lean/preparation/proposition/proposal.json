@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive even integer $n$, let $\\lVert n\\rVert_2$ be the least number of occurrences of $2$ in an expression for $n$ using only copies of $2$, addition, multiplication and parentheses.",
+      "id": "two-complexity-definition",
+      "lean_fragment": "  let representedAtDepth (depth : ℕ) : Set (ℕ × ℕ) :=\n    Nat.rec (motive := fun _ => Set (ℕ × ℕ))\n      ({(2, 1)} : Set (ℕ × ℕ))\n      (fun _ previous =>\n        previous ∪\n          {entry | ∃ left ∈ previous, ∃ right ∈ previous,\n            entry.2 = left.2 + right.2 ∧\n              (entry.1 = left.1 + right.1 ∨ entry.1 = left.1 * right.1)})\n      depth\n  let leafCounts (value : ℕ) : Set ℕ :=\n    {count | ∃ depth : ℕ, (value, count) ∈ representedAtDepth depth}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponents $m$ and $r$ are integers with $m\\ge 0$ and $r\\ge 1$.",
+      "id": "exponent-domain",
+      "lean_fragment": "  ∀ m r : ℕ, 1 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lVert 2^m\\cdot 6^r\\rVert_2=m+3r",
+      "id": "scaled-six-minimum",
+      "lean_fragment": "    IsLeast (leafCounts ((2 : ℕ) ^ m * 6 ^ r)) (m + 3 * r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lVert 2^m\\cdot 10^r\\rVert_2=m+4r.",
+      "id": "scaled-ten-minimum",
+      "lean_fragment": "      IsLeast (leafCounts ((2 : ℕ) ^ m * 10 ^ r)) (m + 4 * r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zhang conjectures that both equalities hold for every pair of exponents in the stated range.",
+      "id": "joint-assertion",
+      "lean_fragment": "  ∀ m r : ℕ, 1 ≤ r →\n    IsLeast (leafCounts ((2 : ℕ) ^ m * 6 ^ r)) (m + 3 * r) ∧\n      IsLeast (leafCounts ((2 : ℕ) ^ m * 10 ^ r)) (m + 4 * r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e434149b16ab2077930fdab1d7e69593d7ad9608",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records both exact minimum leaf counts under the same range of exponents. Each proposed count must occur in a valid expression and bound the counts of all valid expressions for the same value from below.",
+      "credit": "Pengcheng Zhang defined this complexity and posed both equalities. His Theorem Two gives exact values for powers of six through exponent seven and for powers of ten through exponent four, and gives bounds for the next two exponents for six and the next exponent for ten.",
+      "motivation": "The conjecture asks whether minimum expression size grows at an exact rate for powers of six and ten, uniformly after multiplication by any nonnegative power of two. Zhang compares it with a conjecture for classical integer complexity.",
+      "statement": "For a positive even integer $n$, let $\\lVert n\\rVert_2$ be the least number of occurrences of $2$ in an expression for $n$ using only copies of $2$, addition, multiplication and parentheses. Zhang conjectures that both equalities hold for every pair of exponents in the stated range.\n\n$$\n\\lVert 2^m\\cdot 6^r\\rVert_2=m+3r\n\\qquad\\text{and}\\qquad\n\\lVert 2^m\\cdot 10^r\\rVert_2=m+4r.\n$$",
+      "title": "Zhang’s two-complexity conjecture for scaled powers of six and ten"
+    },
+    "zh": {
+      "contribution": "这份形式化陈述在同一指数范围内表达两个精确的最小叶数。每个声称的计数都须由一个合法表达式达到，并且是同一数值的所有合法表达式的叶数下界。",
+      "credit": "Pengcheng Zhang 定义了二复杂度并在猜想二中提出两个等式。他的定理二给出了六的幂至七次和十的幂至四次的精确值，以及六的八次、九次幂和十的五次幂在缩放后的复杂度界。",
+      "motivation": "本猜想询问六和十的幂在乘以二的任意非负整数次幂后，最小表达式大小是否按给定的速率增长。Pengcheng Zhang 在原文中将它与普通整数复杂度的相应猜想作比较。",
+      "statement": "对正偶数 $n$，记 $\\lVert n\\rVert_2$ 为仅用若干个 $2$、加法、乘法和括号表示 $n$ 时所需的 $2$ 的最少个数。Zhang 猜想，对指定范围内的每一对指数，下列两个等式同时成立。\n\n$$\n\\lVert 2^m\\cdot 6^r\\rVert_2=m+3r\n\\qquad\\text{且}\\qquad\n\\lVert 2^m\\cdot 10^r\\rVert_2=m+4r.\n$$",
+      "title": "张氏关于六与十的幂乘以二的幂后的二复杂度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015812-69DE-ZhangTwoComplexityOfScaledPowersOfSixAndTen",
+  "review_scope": {
+    "boundary_cases": "Zero scaling gives the unscaled families. The family exponent starts at one. The expression grammar starts with a single two of leaf count one.",
+    "correspondence": {
+      "conclusion": "The first candidate count is the scaling exponent plus three times the exponent on six. The second uses four times the exponent on ten. Both counts must be attained and lower bounds for all counts of the respective values.",
+      "correspondence": "Any admissible expression groups as a finite binary tree. Its two subtrees occur together at a finite depth because the recursion retains earlier pairs. Each generated pair in turn comes from a tree with the recorded value and number of leaves.",
+      "definitions": "The depth recursion starts with a single two. It records all pairs of evaluation and leaf count formed by binary addition and multiplication, adding the leaf counts in either case.",
+      "hypotheses": "Both exponents are integers. The natural type includes exactly the nonnegative scaling exponents, and the explicit lower bound restricts the exponent on six or ten to positive values.",
+      "reviewer": "site-review--NWGAj9bP6qAJ52yQ16qlanGCtPxDElJDf3400x2q6s",
+      "scope": "The target covers the full conjunction of Conjecture Two at base two. Zhang states the finite exact ranges and bounds separately in Theorem Two and poses further questions in Section Four.",
+      "source_statement": "Pengcheng Zhang poses both equalities in Section One on page two of the fixed arXiv version. The definition on the same page is specialized to base two."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses natural recursion and sets for the locally defined grammar. The standard IsLeast predicate expresses both attainment and minimality.",
+    "domains": "Both families consist of positive even integers. The base leaf has positive even value and both permitted operations preserve positive evenness.",
+    "nonvacuity": "Zero scaling and family exponent one give six and ten. Three twos added together express six. Three twos multiplied together plus a fourth two express ten. Products of these expressions and optional scaling factors witness the two displayed counts.",
+    "preparer": "site-publication-e434149b16ab2077930fdab1d7e69593d7ad9608",
+    "reviewer": "site-review--NWGAj9bP6qAJ52yQ16qlanGCtPxDElJDf3400x2q6s",
+    "source_sha256": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c",
+    "target_digest": "8a4a87b0ebe9d56c0f8476dad956d83adb53b72808ed79d350ba4567ec3cf7a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pengcheng Zhang"
+    ],
+    "locator": "Section One, Introduction, page two, Conjecture Two. The definition of two-complexity is on the same page.",
+    "path": "README.md",
+    "prior_credit": "Pengcheng Zhang introduced the complexity used here and posed both equalities. His Theorem Two gives exact values for powers of six through exponent seven and for powers of ten through exponent four, for every nonnegative scaling exponent. It also gives bounds for powers of six at exponents eight and nine and for powers of ten at exponent five.",
+    "revision": "e434149b16ab2077930fdab1d7e69593d7ad9608",
+    "sha256": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c"
+  },
+  "source_digest": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c",
+  "sources": {
+    "README.md": {
+      "sha256": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let representedAtDepth (depth : ℕ) : Set (ℕ × ℕ) :=\n    Nat.rec (motive := fun _ => Set (ℕ × ℕ))\n      ({(2, 1)} : Set (ℕ × ℕ))\n      (fun _ previous =>\n        previous ∪\n          {entry | ∃ left ∈ previous, ∃ right ∈ previous,\n            entry.2 = left.2 + right.2 ∧\n              (entry.1 = left.1 + right.1 ∨ entry.1 = left.1 * right.1)})\n      depth\n  let leafCounts (value : ℕ) : Set ℕ :=\n    {count | ∃ depth : ℕ, (value, count) ∈ representedAtDepth depth}\n  ∀ m r : ℕ, 1 ≤ r →\n    IsLeast (leafCounts ((2 : ℕ) ^ m * 6 ^ r)) (m + 3 * r) ∧\n      IsLeast (leafCounts ((2 : ℕ) ^ m * 10 ^ r)) (m + 4 * r)\n",
+    "state": "preparing",
+    "target_digest": "8a4a87b0ebe9d56c0f8476dad956d83adb53b72808ed79d350ba4567ec3cf7a5"
+  },
+  "target_id": "proposition"
+}
