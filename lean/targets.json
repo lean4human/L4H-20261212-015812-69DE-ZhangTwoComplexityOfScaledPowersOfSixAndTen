@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015812-69DE-ZhangTwoComplexityOfScaledPowersOfSixAndTen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive even integer $n$, let $\\lVert n\\rVert_2$ be the least number of occurrences of $2$ in an expression for $n$ using only copies of $2$, addition, multiplication and parentheses. Zhang conjectures that both equalities hold for every pair of exponents in the stated range.\n\n$$\n\\lVert 2^m\\cdot 6^r\\rVert_2=m+3r\n\\qquad\\text{and}\\qquad\n\\lVert 2^m\\cdot 10^r\\rVert_2=m+4r.\n$$",
+          "title": "Zhang’s two-complexity conjecture for scaled powers of six and ten",
+          "value": "The conjecture asks whether the minimum expression size grows exactly linearly in the exponent for two families of even integers, uniformly under multiplication by powers of two."
+        },
+        "zh": {
+          "statement": "对正偶数 $n$，记 $\\lVert n\\rVert_2$ 为仅用若干个 $2$、加法、乘法和括号表示 $n$ 时所需的 $2$ 的最少个数。Zhang 猜想，对指定范围内的每一对指数，下列两个等式同时成立。\n\n$$\n\\lVert 2^m\\cdot 6^r\\rVert_2=m+3r\n\\qquad\\text{且}\\qquad\n\\lVert 2^m\\cdot 10^r\\rVert_2=m+4r.\n$$",
+          "title": "张氏关于六与十的幂乘以二的幂后的二复杂度猜想",
+          "value": "本猜想询问这两族正偶数的最小表达式大小是否随幂指数精确线性增长，并要求等式对乘以二的任意非负整数次幂均成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pengcheng Zhang"
+        ],
+        "locator": "Section One, Introduction, page two, Conjecture Two. The definition of two-complexity is on the same page.",
+        "path": "README.md",
+        "prior_credit": "Pengcheng Zhang introduced the complexity used here and posed both equalities. His Theorem Two gives exact values for powers of six through exponent seven and for powers of ten through exponent four, for every nonnegative scaling exponent. It also gives bounds for powers of six at exponents eight and nine and for powers of ten at exponent five.",
+        "revision": "e434149b16ab2077930fdab1d7e69593d7ad9608",
+        "sha256": "a759c228a0be27cfe28611165ddc2c5ee7371f40806b9674186a32130034db3c"
+      },
+      "state": "preparing",
+      "target_digest": "8a4a87b0ebe9d56c0f8476dad956d83adb53b72808ed79d350ba4567ec3cf7a5"
+    }
+  }
 }
